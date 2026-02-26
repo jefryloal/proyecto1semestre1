@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VITAL BREAK - Iniciar Sesión</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="formulario">
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">VITAL BREAK</div>
+      <nav class="main-nav">
+        <ul id="menuUsuario">
+          <li><a href="vb.html">Inicio</a></li>
+          <li><a href="pag1.html">Ejercicios</a></li>
+          <li><a href="pag2.html">Información</a></li>
+          <li class="dropdown">
+            <a href="#">Usuario ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="login.html" class="active">Iniciar sesión</a></li>
+              <li><a href="formulario.html">Registrarse</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="formulario">
+    <h2>Iniciar Sesión</h2>
+    <p>Accede con tu cuenta registrada para continuar.</p>
+
+    <form id="loginForm">
+      <fieldset>
+        <legend>Datos de acceso</legend>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+        <label for="clave">Contraseña:</label>
+        <input type="password" id="clave" name="clave" placeholder="Tu contraseña" required>
+
+        <div class="form-actions">
+          <input type="submit" value="Ingresar">
+          <input type="reset" value="Limpiar">
+        </div>
+      </fieldset>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopez</p>
+  </footer>
+
+  <!-- SCRIPT: login + menú dinámico -->
+  <script>
+    // --- LOGIN ---
+    document.getElementById("loginForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+
+      const correo = document.getElementById("correo").value.trim();
+      const clave = document.getElementById("clave").value.trim();
+
+      const userData = localStorage.getItem(correo);
+      if (!userData) {
+        alert("❌ No existe una cuenta con ese correo.");
+        return;
+      }
+
+      const user = JSON.parse(userData);
+      if (user.clave === clave) {
+        localStorage.setItem("usuarioActivo", correo);
+        alert(`👋 Bienvenido, ${user.nombre}!`);
+        window.location.href = "vb.html";
+      } else {
+        alert("⚠️ Contraseña incorrecta.");
+      }
+    });
+
+    // --- MENÚ DINÁMICO ---
+    const usuarioActivo = localStorage.getItem("usuarioActivo");
+    if (usuarioActivo) {
+      const user = JSON.parse(localStorage.getItem(usuarioActivo));
+      const menu = document.getElementById("menuUsuario");
+
+      menu.innerHTML = `
+        <li><a href="vb.html">Inicio</a></li>
+        <li><a href="pag1.html">Ejercicios</a></li>
+        <li><a href="pag2.html">Información</a></li>
+        <li class="dropdown">
+          <a href="#">Mi cuenta ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">${user.nombre}</a></li>
+            <li><a href="#" id="logout">Cerrar sesión</a></li>
+          </ul>
+        </li>
+      `;
+
+      document.getElementById("logout").addEventListener("click", () => {
+        localStorage.removeItem("usuarioActivo");
+        alert("Sesión cerrada.");
+        window.location.href = "login.html";
+      });
+    }
+  </script>
+  <button id="btnDarkMode">🌙</button>
+   <script>
+      // Cargar preferencia desde localStorage
+        const modoGuardado = localStorage.getItem("modo");
+        const body = document.body;
+        const btnModo = document.getElementById("btnDarkMode");
+
+        if (modoGuardado === "oscuro") 
+        {
+          body.classList.add("dark-mode");
+          btnModo.textContent = "☀️";
+        }
+
+  
+        btnModo.addEventListener("click", () => 
+          {
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode"))
+           {
+            btnModo.textContent = "☀️";
+            localStorage.setItem("modo", "oscuro");
+            }
+            else
+           {
+            btnModo.textContent = "🌙";
+            localStorage.setItem("modo", "claro");
+            }
+          });
+</script>
+</body>
+</html>

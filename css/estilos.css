@@ -1,0 +1,518 @@
+/* ===========================
+   estilos.css - VITAL BREAK
+   Flexbox, responsive y organizado
+   =========================== */
+
+/* Fuente */
+@import url('https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap');
+
+/* ---------- Variables (colores, tamaños) ---------- */
+:root{
+  --header-bg: #1c1c1c;
+  --accent: #7b2cbf;
+  --green: #4caf50;
+  --card-bg: rgba(255,255,255,0.92);
+  --text: #222;
+  --muted: #666;
+  --max-width: 1100px;
+  --header-height: 76px;
+  --gap: 18px;
+  --radius: 10px;
+}
+
+/* ---------- Reset simple ---------- */
+*{box-sizing:border-box}
+html,body{height:100%}
+body{
+  margin:0;
+  font-family: 'Roboto', sans-serif;
+  color:var(--text);
+  line-height:1.6;
+  background:#f6f6f6;
+  font-size:16px;
+  -webkit-font-smoothing:antialiased;
+  -moz-osx-font-smoothing:grayscale;
+  padding-top: var(--header-height); /* espacio para header fijo */
+}
+
+/* ---------- HEADER (flexbox) ---------- */
+header{
+  position:fixed;
+  top:0; left:0; right:0;
+  height:var(--header-height);
+  background:var(--header-bg);
+  color:#fff;
+  z-index:1200;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  box-shadow:0 2px 8px rgba(0,0,0,0.25);
+}
+
+/* Header inner: limita ancho y ubica logo a la izquierda, nav a la derecha */
+.header-inner{
+  width:100%;
+  max-width:1200px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  padding:0 18px;
+  gap:12px;
+}
+
+/* Logo + título (izquierda) */
+.logo-container{
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+
+/* Ajusta el logo (coloca tu img en img/logo.png) */
+.logo{
+  width:44px;
+  height:auto;
+  display:block;
+}
+
+/* nombre en header */
+.header-title{
+  font-size:20px;
+  font-weight:700;
+  color:#fff;
+  margin:0;
+  letter-spacing:0.6px;
+}
+
+/* Navegacion (derecha) */
+nav.main-nav{
+  display:flex;
+  align-items:center;
+}
+nav.main-nav ul{
+  list-style:none;
+  margin:0;
+  padding:0;
+  display:flex;
+  gap:8px;
+  align-items:center;
+}
+nav.main-nav a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:700;
+  padding:8px 12px;
+  border-radius:8px;
+  transition:background .18s ease, color .18s ease, transform .12s ease;
+}
+nav.main-nav a:hover{ background: rgba(255,255,255,0.06); color:#fff; transform:translateY(-1px); }
+nav.main-nav a.active{ background:var(--green); color:#fff; }
+
+/* ---------- FONDOS ANIMADOS por clase de body ---------- */
+/* general: shared positioning for pseudo element */
+body.inicio::before,
+body.pag1::before,
+body.pag2::before,
+body.formulario::before{
+  content:"";
+  position:fixed;
+  top:0; left:0;
+  width:100%; height:100%;
+  background-size:cover;
+  background-position:center;
+  z-index:-2;
+  opacity:1;
+  transition:opacity 1.2s ease;
+}
+
+/* animaciones (usa las imágenes que tengas en /img ) */
+@keyframes fondosInicio {
+  0%   { background-image: url('../img/fondo1a.jpg'); }
+  33%  { background-image: url('../img/fondo1b.jpg'); }
+  66%  { background-image: url('../img/fondo1c.jpg'); }
+  100% { background-image: url('../img/fondo1a.jpg'); }
+}
+@keyframes fondosPag1 {
+  0%   { background-image: url('../img/fondo2a.jpg'); }
+  33%  { background-image: url('../img/fondo2b.jpg'); }
+  66%  { background-image: url('../img/fondo2c.jpg'); }
+  100% { background-image: url('../img/fondo2a.jpg'); }
+}
+@keyframes fondosPag2 {
+  0%   { background-image: url('../img/fondo3a.jpg'); }
+  33%  { background-image: url('../img/fondo3b.jpg'); }
+  66%  { background-image: url('../img/fondo3c.jpg'); }
+  100% { background-image: url('../img/fondo3a.jpg'); }
+}
+@keyframes fondosForm {
+  0%   { background-image: url('../img/fondo4a.jpg'); }
+  33%  { background-image: url('../img/fondo4b.jpg'); }
+  66%  { background-image: url('../img/fondo4c.jpg'); }
+  100% { background-image: url('../img/fondo4a.jpg'); }
+}
+
+/* asignacion con animacion */
+body.inicio::before{ animation: fondosInicio 30s infinite; }
+body.pag1::before{ animation: fondosPag1 30s infinite; }
+body.pag2::before{ animation: fondosPag2 30s infinite; }
+body.formulario::before{ animation: fondosForm 30s infinite; }
+
+/* un overlay suave (opcional) para mejorar lectura sobre fondo */
+body::after{
+  content:"";
+  position:fixed; top:0; left:0; width:100%; height:100%;
+  background: rgba(255,255,255,0.06);
+  z-index:-1;
+  pointer-events:none;
+}
+
+/* ---------- MAIN (contenedor central) ---------- */
+/* usamos un main con flex column para organizar secciones */
+main{
+  max-width: var(--max-width);
+  margin: 26px auto;
+  padding: 22px;
+  background: var(--card-bg);
+  border-radius: var(--radius);
+  box-shadow: 0 6px 24px rgba(0,0,0,0.08);
+  display:flex;
+  flex-direction:column;
+  gap:var(--gap);
+}
+
+/* para páginas que necesitan un main más estrecho (formulario) */
+main.formulario{
+  max-width: 820px;
+}
+
+/* títulos dentro del main */
+main h2{
+  margin:0 0 6px 0;
+  font-size:24px;
+  color:var(--accent);
+  text-align:left;
+}
+main p{ margin:0 0 12px 0; font-size:16px; color:var(--text); text-align:justify; line-height:1.7; }
+main ul{ margin:8px 0 16px 20px; color:var(--text); }
+
+/* ---------- SECCIÓN EJERCICIOS (flexbox) ---------- */
+/* contenedor que organiza articles en columna (en desktop puede ser grid/row) */
+.ejercicios{
+  display:flex;
+  flex-direction:column;
+  gap:20px;
+  align-items:center; /* centra videos */
+}
+
+/* cada artículo de ejercicio: caja con su video y texto */
+.ejercicios article{
+  width:100%;
+  max-width:900px;
+  background: rgba(255,255,255,0.98);
+  border-radius:8px;
+  padding:14px;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.05);
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+  align-items:center;
+}
+
+/* video responsive: envoltorio que mantiene aspecto */
+.video-wrap{
+  width:100%;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+}
+.video-wrap video{
+  width:100%;
+  max-width:760px;
+  height:auto;
+  border-radius:8px;
+  background:#000;
+  box-shadow: 0 6px 18px rgba(0,0,0,0.12);
+}
+
+/* subtítulos y descripciones */
+.ejercicios h3{ margin:6px 0; font-size:20px; color:var(--accent); align-self:flex-start; }
+.ejercicios p{ align-self:flex-start; font-size:15px; color:var(--muted); }
+
+/* ---------- SECCIÓN INFORMACIÓN (artículos) ---------- */
+.info{
+  display:flex;
+  flex-direction:column;
+  gap:16px;
+}
+.info article{
+  background:rgba(255,255,255,0.98);
+  padding:14px;
+  border-radius:8px;
+  box-shadow:0 4px 12px rgba(0,0,0,0.04);
+}
+
+/* ---------- FORMULARIO (flex) ---------- */
+form{
+  display:flex;
+  flex-direction:column;
+  gap:14px;
+  width:100%;
+}
+fieldset{
+  border:1px solid rgba(0,0,0,0.07);
+  padding:12px;
+  border-radius:8px;
+  display:flex;
+  flex-direction:column;
+  gap:10px;
+}
+legend{ font-weight:700; color:var(--green); padding:0 6px; }
+label{ font-weight:600; color:#333; font-size:15px; }
+input[type="text"], input[type="email"], input[type="tel"],
+input[type="date"], input[type="number"], input[type="password"],
+select, textarea{
+  padding:10px;
+  border-radius:8px;
+  border:1px solid #ccc;
+  font-size:15px;
+  width:100%;
+}
+
+/* grupos de radio/checkbox en fila (flex) */
+.form-row{
+  display:flex;
+  gap:12px;
+  flex-wrap:wrap;
+  align-items:center;
+}
+
+/* botones */
+.form-actions{
+  display:flex;
+  gap:10px;
+  align-items:center;
+}
+input[type="submit"], input[type="reset"]{
+  padding:10px 14px;
+  border:none;
+  border-radius:8px;
+  font-weight:700;
+  cursor:pointer;
+}
+input[type="submit"]{ background:var(--green); color:#fff; }
+input[type="reset"]{ background:var(--accent); color:#fff; }
+
+/* mensaje de confirmacion (inserta con JS cuando envían) */
+#mensaje-exito{
+  display:none;
+  padding:10px;
+  background: #e6ffee;
+  border:1px solid #c2f0d3;
+  color:#0b6b3a;
+  border-radius:8px;
+}
+
+/* ---------- FOOTER (flexbox) ---------- */
+footer{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  gap:12px;
+  margin:22px auto;
+  padding:12px;
+  max-width:var(--max-width);
+  color:#000000;
+  background:transparent;
+}
+
+/* footer centralizado para pantallas pequeñas */
+.footer-center{
+  display:flex;
+  gap:10px;
+  align-items:center;
+  justify-content:center;
+}
+
+/* estilo enlaces en footer */
+footer a{
+  color:#fff;
+  text-decoration:none;
+  font-weight:600;
+}
+
+/* ---------- UTILIDADES Y SMALL SCREEN (responsive) ---------- */
+/* Desktop: muestro main con padding lateral */
+@media (min-width:1024px){
+  main{ padding:28px; }
+  .ejercicios article{ flex-direction:row; gap:20px; align-items:flex-start; }
+  .ejercicios article .video-wrap{ flex:1; }
+  .ejercicios article p{ flex:1; }
+}
+
+/* Tablet / celular */
+@media (max-width:1023px){
+  .header-inner{ padding: 0 14px; }
+  nav.main-nav ul{ gap:6px; }
+  .logo{ width:38px; }
+  .header-title{ font-size:18px; }
+  main{ margin:18px 12px; padding:18px; }
+  footer{ flex-direction:column; text-align:center; gap:6px; }
+}
+
+/* Mobile small */
+@media (max-width:600px){
+  .header-inner{ flex-direction:column; gap:8px; padding:10px; }
+  nav.main-nav ul{ justify-content:center; flex-wrap:wrap; gap:6px; }
+  .ejercicios article{ padding:12px; }
+  .video-wrap video{ max-width:100%; }
+  main h2{ font-size:20px; }
+  body{ padding-top:110px; } /* aumenta para cabecera vertical */
+}
+
+/* ---------- Accesibilidad simple ---------- */
+/* foco visible para enlaces y botones */
+a:focus, button:focus, input:focus{
+  outline:3px solid rgba(123,44,191,0.18);
+  outline-offset:2px;
+  border-radius:6px;
+}
+
+/* ---------- notas finales ----------
+  - Coloca tu logo en: img/logo.png
+  - Asegúrate de que las imágenes de fondo estén en /img con los nombres:
+    fondo1a.jpg, fondo1b.jpg, fondo1c.jpg,
+    fondo2a.jpg, fondo2b.jpg, fondo2c.jpg,
+    fondo3a.jpg, fondo3b.jpg, fondo3c.jpg,
+    fondo4a.jpg, fondo4b.jpg, fondo4c.jpg
+  - Los videos deben tener poster (thumb1.jpg, thumb2.jpg, thumb3.jpg) en /img
+  - Si usas un formulario con confirmación, agrega un elemento con id="mensaje-exito" en el HTML y muéstralo con JS al enviar.
+  - Si quieres que el header sea más compacto en móviles, ajusta --header-height.
+*/
+/* ---------- MENÚ DESPLEGABLE (ARREGLADO) ---------- */
+nav.main-nav ul li.dropdown {
+  position: relative; /* clave: sirve de referencia para el submenú */
+}
+
+nav.main-nav ul li.dropdown a {
+  cursor: pointer;
+}
+
+/* Submenú oculto inicialmente */
+nav.main-nav ul li .dropdown-menu {
+  display: none;
+  position: absolute;
+  top: 100%; /* justo debajo del enlace padre */
+  left: 0;
+  background: var(--header-bg);
+  border-radius: 8px;
+  list-style: none;
+  padding: 6px 0;
+  margin: 0;
+  min-width: 170px;
+  z-index: 2000;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+}
+
+/* Cada ítem del submenú */
+nav.main-nav ul li .dropdown-menu li a {
+  display: block;
+  padding: 10px 14px;
+  color: #fff;
+  text-decoration: none;
+  font-weight: 600;
+  white-space: nowrap;
+}
+
+nav.main-nav ul li .dropdown-menu li a:hover {
+  background: rgba(255,255,255,0.1);
+}
+
+/* Mostrar submenú al pasar el mouse */
+nav.main-nav ul li.dropdown:hover > .dropdown-menu {
+  display: block;
+}
+
+/* En pantallas pequeñas: menú se adapta */
+@media (max-width: 768px) {
+  nav.main-nav ul li .dropdown-menu {
+    position: static;
+    background: transparent;
+    box-shadow: none;
+    min-width: unset;
+  }
+  nav.main-nav ul li .dropdown-menu li a {
+    padding-left: 24px;
+    background: rgba(0,0,0,0.15);
+    border-radius: 6px;
+    margin-top: 4px;
+  }
+}
+/* 🌙 MODO OSCURO GENERAL */
+body.dark-mode {
+  background: #1a1a1a !important;
+  color: #f5f5f5 !important;
+}
+
+/* Encabezado */
+body.dark-mode header {
+  background: #2b2b2b;
+  color: #fff;
+}
+body.dark-mode .header-title {
+  color: #fff;
+}
+
+/* Menú */
+body.dark-mode nav ul li a {
+  color: #fff;
+}
+body.dark-mode .dropdown-menu {
+  background: #333;
+}
+body.dark-mode .dropdown-menu a:hover {
+  background: #444;
+}
+
+/* Tarjetas, contenedores, cajas */
+body.dark-mode .perfil-card,
+body.dark-mode fieldset,
+body.dark-mode .video-card,
+body.dark-mode main {
+  background: #2b2b2b !important;
+  color: #fff;
+  box-shadow: none;
+}
+
+/* Modal */
+body.dark-mode #modalPausa div {
+  background: #333 !important;
+  color: #fff;
+}
+
+/* Input Fields */
+body.dark-mode input, 
+body.dark-mode textarea, 
+body.dark-mode select {
+  background: #444;
+  color: #fff;
+  border: 1px solid #777;
+}
+
+/* Botón del modo oscuro */
+#btnDarkMode {
+  position: fixed;
+  right: 20px;
+  bottom: 20px;
+  background: #5a189a;
+  color: white;
+  border: none;
+  padding: 12px 14px;
+  border-radius: 50%;
+  font-size: 20px;
+  cursor: pointer;
+  z-index: 9999;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+}
+body.dark-mode #btnDarkMode {
+  background: #e0aaff;
+  color: #222;
+}

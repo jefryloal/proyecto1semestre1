@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VITAL BREAK - Información</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pag2">
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">VITAL BREAK</div>
+      <nav class="main-nav">
+          <ul>
+              <li><a href="vb.html">Inicio</a></li>
+              <li><a href="pag1.html">Ejercicios</a></li>
+              <li><a href="pag2.html">Información</a></li>
+
+    <!-- Menú desplegable -->
+              <li class="dropdown">
+               <a href="#" class="active">Usuario ▾</a>
+              <ul class="dropdown-menu">
+              <li><a href="login.html">Iniciar sesión</a></li>
+              <li><a href="formulario.html">Registrarse</a></li>
+              </ul>
+            </li>
+          </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="info">
+    <article>
+      <h2>Introducción</h2>
+      <p>
+        Este proyecto surge de la intersección entre la tecnología de bienestar laboral
+        y las normativas internas de las instituciones educativas. Está diseñado para crear
+        recordatorios de ejercicios de estiramiento (pausas activas), facilitando así la
+        incorporación de prácticas saludables en la rutina diaria de trabajo.
+      </p>
+    </article>
+
+    <article>
+      <h2>Objetivo General</h2>
+      <p>
+        Desarrollar una página web funcional y accesible que brinde información confiable,
+        actualizada y de fácil navegación para el público objetivo.
+      </p>
+    </article>
+
+    <article>
+      <h2>Justificación</h2>
+      <p>
+        VITAL BREAK ayuda a mejorar los hábitos de salud ocupacional. Es una solución
+        digital destinada a promover el bienestar físico y la prevención de lesiones
+        entre empleados de oficina, trabajadores remotos y profesionales en diversos
+        entornos laborales.
+      </p>
+    </article>
+
+    <article>
+      <h2>Definición del Problema</h2>
+      <p>
+        Muchas personas tienen dificultades para mantener un equilibrio saludable entre
+        el trabajo y el cuidado personal, especialmente en ambientes que demandan largas
+        horas frente a un computador. Esto genera problemas físicos y mentales como
+        fatiga visual, estrés y trastornos musculoesqueléticos.
+      </p>
+    </article>
+
+    <article>
+      <h2>Impacto</h2>
+      <p>
+        El desarrollo de esta página web permitirá una comunicación directa y eficiente,
+        incrementará la visibilidad en línea y servirá como herramienta para informar,
+        enseñar y promocionar servicios, beneficiando a la comunidad interesada.
+      </p>
+      <ul>
+        <li>Dificultades de comunicación con el público.</li>
+        <li>Menor alcance y posicionamiento en línea.</li>
+        <li>Escasa interacción con los usuarios.</li>
+      </ul>
+    </article>
+
+    <article>
+      <h2>Público Objetivo</h2>
+      <p>
+        El área administrativa de las instituciones educativas, quienes requieren información clara,
+        accesible y actualizada sobre pausas activas y bienestar laboral.
+      </p>
+    </article>
+
+    <article>
+      <h2>Solución Propuesta</h2>
+      <p>
+        Una página web dinámica, moderna y adaptativa, que integre secciones de fácil navegación,
+        diseño atractivo y funciones personalizadas para las necesidades de nuestro público objetivo.
+      </p>
+    </article>
+  </main>
+
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopezs</p>
+  </footer>
+  <button id="btnDarkMode">🌙</button>
+  <script>
+      // Cargar preferencia desde localStorage
+        const modoGuardado = localStorage.getItem("modo");
+        const body = document.body;
+        const btnModo = document.getElementById("btnDarkMode");
+
+        if (modoGuardado === "oscuro") 
+        {
+          body.classList.add("dark-mode");
+          btnModo.textContent = "☀️";
+        }
+
+  
+        btnModo.addEventListener("click", () => 
+          {
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode"))
+           {
+            btnModo.textContent = "☀️";
+            localStorage.setItem("modo", "oscuro");
+            }
+            else
+           {
+            btnModo.textContent = "🌙";
+            localStorage.setItem("modo", "claro");
+            }
+          });
+</script>
+</body>
+</html>

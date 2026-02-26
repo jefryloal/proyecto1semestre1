@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VITAL BREAK - Registro</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="formulario">
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">VITAL BREAK</div>
+      <nav class="main-nav">
+        <ul id="menuUsuario">
+          <li><a href="vb.html">Inicio</a></li>
+          <li><a href="pag1.html">Ejercicios</a></li>
+          <li><a href="pag2.html">Información</a></li>
+          <li class="dropdown">
+            <a href="#">Usuario ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="login.html">Iniciar sesión</a></li>
+              <li><a href="formulario.html" class="active">Registrarse</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main class="formulario">
+    <h2>Registro de usuario</h2>
+    <p>Completa tus datos para crear una cuenta en Vital Break.</p>
+
+    <form id="registroForm">
+      <fieldset>
+        <legend>Datos personales</legend>
+
+        <label for="nombre">Nombre Completo:</label>
+        <input type="text" id="nombre" name="nombre" placeholder="Escribe tu nombre completo" required>
+
+        <label for="correo">Correo electrónico:</label>
+        <input type="email" id="correo" name="correo" placeholder="ejemplo@correo.com" required>
+
+        <label for="clave">Contraseña:</label>
+        <input type="password" id="clave" name="clave" placeholder="Mínimo 8 caracteres" required>
+      </fieldset>
+
+      <div class="form-actions">
+        <input type="submit" value="Registrar">
+        <input type="reset" value="Limpiar">
+      </div>
+    </form>
+  </main>
+
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopez</p>
+  </footer>
+
+  <!-- SCRIPT: registro + menú dinámico -->
+  <script>
+  document.getElementById("registroForm").addEventListener("submit", function(e) {
+    e.preventDefault();
+
+    const nombre = document.getElementById("nombre").value.trim();
+    const correo = document.getElementById("correo").value.trim();
+    const clave = document.getElementById("clave").value.trim();
+
+    if (nombre === "" || correo === "" || clave === "") {
+      alert("Por favor, completa todos los campos obligatorios.");
+      return;
+    }
+
+    // Fecha de registro (ISO, legible)
+    const fechaRegistro = new Date().toISOString();
+
+    // Guardar en localStorage (clave = correo) con fecha
+    localStorage.setItem(correo, JSON.stringify({
+      nombre: nombre,
+      correo: correo,
+      clave: clave,
+      fechaRegistro: fechaRegistro
+    }));
+
+    alert("✅ Registro exitoso. Ahora puedes iniciar sesión.");
+    window.location.href = "login.html"; // redirige al login
+  });
+</script>
+<button id="btnDarkMode">🌙</button>
+ <script>
+      // Cargar preferencia desde localStorage
+        const modoGuardado = localStorage.getItem("modo");
+        const body = document.body;
+        const btnModo = document.getElementById("btnDarkMode");
+
+        if (modoGuardado === "oscuro") 
+        {
+          body.classList.add("dark-mode");
+          btnModo.textContent = "☀️";
+        }
+
+  
+        btnModo.addEventListener("click", () => 
+          {
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode"))
+           {
+            btnModo.textContent = "☀️";
+            localStorage.setItem("modo", "oscuro");
+            }
+            else
+           {
+            btnModo.textContent = "🌙";
+            localStorage.setItem("modo", "claro");
+            }
+          });
+</script>
+</body>
+</html>

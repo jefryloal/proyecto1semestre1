@@ -1,0 +1,146 @@
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VITAL BREAK - Ejercicios</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="pag1">
+
+  <!-- HEADER -->
+  <header>
+    <div class="header-inner">
+      <div class="header-title">VITAL BREAK</div>
+      <nav class="main-nav">
+        <ul>
+          <li><a href="vb.html">Inicio</a></li>
+          <li><a href="pag1.html" class="active">Ejercicios</a></li>
+          <li><a href="pag2.html">Información</a></li>
+          <li class="dropdown">
+            <a href="#">Usuario ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="login.html">Iniciar sesión</a></li>
+              <li><a href="formulario.html">Registrarse</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- MAIN -->
+  <main>
+    <section class="ejercicios">
+      <h2>Videos de Pausas Activas</h2>
+      <p>Realiza estas rutinas breves durante tu jornada para mejorar tu postura, circulación y concentración.</p>
+
+      <!-- VIDEO 1 -->
+      <article>
+        <h3>Estiramiento de cuello</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb1.jpg">
+            <source src="img/video1.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>Movimientos suaves para aliviar la tensión acumulada en el cuello. Ideal para quienes pasan mucho tiempo frente al computador.</p>
+      </article>
+
+      <!-- VIDEO 2 -->
+      <article>
+        <h3>Movilidad de hombros</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb2.jpg">
+            <source src="img/video2.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>Ejercicio para mejorar la circulación en la parte superior de la espalda y liberar el estrés de los hombros.</p>
+      </article>
+
+      <!-- VIDEO 3 -->
+      <article>
+        <h3>Estiramiento de muñecas</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb3.jpg">
+            <source src="img/video3.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>Ayuda a prevenir el síndrome del túnel carpiano y mejora la flexibilidad de manos y dedos.</p>
+      </article>
+
+      <!-- NUEVO VIDEO 4 -->
+      <article>
+        <h3>toques de punta de pie.</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb4.jpg">
+            <source src="img/Toques_de_punta_202511130836_hlxa7.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>con las piernas ligeramente abiertas, baja el tronco intentando tocar la punta de los pies (sin forzar).</p>
+      </article>
+
+      <!-- NUEVO VIDEO 5 -->
+      <article>
+        <h3>elevacion de rodillas.</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb5.jpg">
+            <source src="img/Elevacin_de_rodillas_202511130838_i44ui.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>Cómo hacerlo: de pie, lleva una rodilla al pecho, bájala y alterna con la otra.</p>
+      </article>
+
+      <!-- NUEVO VIDEO 6 -->
+      <article>
+        <h3>sentadillas suaves.</h3>
+        <div class="video-wrap">
+          <video controls poster="img/thumb6.jpg">
+            <source src="img/Sentadillas_suaves_cmo_202511130841_iuvoe.mp4" type="video/mp4">
+            Tu navegador no soporta videos.
+          </video>
+        </div>
+        <p>Cómo hacerlo: con los pies separados al ancho de los hombros, baja lentamente como si fueras a sentarte y vuelve a subir.</p>
+      </article>
+
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopez</p>
+  </footer>
+  <button id="btnDarkMode">🌙</button>
+   <script>
+      // Cargar preferencia desde localStorage
+        const modoGuardado = localStorage.getItem("modo");
+        const body = document.body;
+        const btnModo = document.getElementById("btnDarkMode");
+
+        if (modoGuardado === "oscuro") 
+        {
+          body.classList.add("dark-mode");
+          btnModo.textContent = "☀️";
+        }
+
+  
+        btnModo.addEventListener("click", () => 
+          {
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode"))
+           {
+            btnModo.textContent = "☀️";
+            localStorage.setItem("modo", "oscuro");
+            }
+            else
+           {
+            btnModo.textContent = "🌙";
+            localStorage.setItem("modo", "claro");
+            }
+          });
+</script>
+</body>
+</html>

@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>VITAL BREAK - Bienestar Laboral</title>
+  <link rel="stylesheet" href="css/estilos.css">
+</head>
+<body class="inicio">
+
+  <header>
+    <div class="header-inner">
+      <div class="header-title">VITAL BREAK</div>
+      <nav class="main-nav">
+        <ul id="menuUsuario">
+          <li><a href="vb.html" class="active">Inicio</a></li>
+          <li><a href="pag1.html">Ejercicios</a></li>
+          <li><a href="pag2.html">Información</a></li>
+          <li class="dropdown">
+            <a href="#">Usuario ▾</a>
+            <ul class="dropdown-menu">
+              <li><a href="login.html">Iniciar sesión</a></li>
+              <li><a href="formulario.html">Registrarse</a></li>
+            </ul>
+          </li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <h2>Bienvenido a VITAL BREAK</h2>
+    <p>
+      Este proyecto integra pausas activas en la rutina laboral para mejorar la salud física y mental de los trabajadores.
+    </p>
+    <p>
+      Fomentamos hábitos saludables y la prevención de lesiones mediante rutinas prácticas y accesibles.
+    </p>
+    <h2>Objetivo</h2>
+    <p>
+      Brindar información confiable y promover la cultura del autocuidado en el entorno laboral.
+    </p>
+    <h2>Impacto</h2>
+    <ul>
+      <li>Mejorar la salud ocupacional.</li>
+      <li>Aumentar la productividad.</li>
+      <li>Reducir el estrés laboral.</li>
+    </ul>
+  </main>
+
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopez</p>
+  </footer>
+
+  <!-- SCRIPT: mostrar usuario activo + menú dinámico -->
+  <script>
+    const usuarioActivo = localStorage.getItem("usuarioActivo");
+    const menu = document.getElementById("menuUsuario");
+
+    if (usuarioActivo) {
+      const user = JSON.parse(localStorage.getItem(usuarioActivo));
+
+      // Cambiar menú
+      menu.innerHTML = `
+        <li><a href="vb.html" class="active">Inicio</a></li>
+        <li><a href="pag1.html">Ejercicios</a></li>
+        <li><a href="pag2.html">Información</a></li>
+        <li class="dropdown">
+          <a href="#">Mi cuenta ▾</a>
+          <ul class="dropdown-menu">
+            <li><a href="#">${user.nombre}</a></li>
+            <li><a href="#" id="logout">Cerrar sesión</a></li>
+          </ul>
+        </li>
+      `;
+
+      // Mostrar sesión en el footer
+      const footer = document.querySelector("footer");
+      const mensaje = document.createElement("p");
+      mensaje.textContent = `👤 Sesión iniciada como: ${user.nombre} (${user.correo})`;
+      mensaje.style.fontSize = "14px";
+      mensaje.style.opacity = "0.9";
+      footer.prepend(mensaje);
+
+      // Botón cerrar sesión
+      document.getElementById("logout").addEventListener("click", () => {
+        localStorage.removeItem("usuarioActivo");
+        alert("Sesión cerrada.");
+        window.location.href = "login.html";
+      });
+    }
+  </script>
+</body>
+</html>
+
+  <footer>
+    <p>© 2025 VITAL BREAK | Desarrollado por Laura Munera y Jefry Lopez</p>
+    <p>Síguenos en redes sociales — Facebook | Instagram | LinkedIn</p>
+  </footer>
+  <button id="btnDarkMode">🌙</button>
+  <script>
+      // Cargar preferencia desde localStorage
+        const modoGuardado = localStorage.getItem("modo");
+        const body = document.body;
+        const btnModo = document.getElementById("btnDarkMode");
+
+        if (modoGuardado === "oscuro") 
+        {
+          body.classList.add("dark-mode");
+          btnModo.textContent = "☀️";
+        }
+
+  
+        btnModo.addEventListener("click", () => 
+          {
+            body.classList.toggle("dark-mode");
+
+            if (body.classList.contains("dark-mode"))
+           {
+            btnModo.textContent = "☀️";
+            localStorage.setItem("modo", "oscuro");
+            }
+            else
+           {
+            btnModo.textContent = "🌙";
+            localStorage.setItem("modo", "claro");
+            }
+          });
+</script>
+</body>
+</html>
